@@ -1,6 +1,6 @@
 name: Tests
 
-# Portão de qualidade da malha de mutação (INT-TEST-001).
+# Portão de qualidade da malha de mutação.
 # O CI só mede e bloqueia; nunca gera testes.
 
 on:
