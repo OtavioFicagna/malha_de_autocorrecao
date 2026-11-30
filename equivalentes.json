@@ -1,0 +1,176 @@
+{
+  "versao": 1,
+  "mutantes": [
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_runs_por_pares",
+      "id_original": "app.utils.tendencia_util.x__detectar_runs_por_pares__mutmut_9",
+      "diff": "-    for indice in range(1, len(pontos)):\n+    for indice in range(len(pontos)):",
+      "justificativa": "No indice 0 a condicao compara pontos[-1] com pontos[0]. Se verdadeira, faz continue (estado inalterado); se falsa, chama adicionar_run_se_necessario(0), que retorna de imediato (0 - 0 < pontos_minimos, sempre >= 1) e reatribui inicio_run = 0, o valor que ele ja tinha. Nenhuma entrada altera o resultado.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_variabilidade_extrema",
+      "id_original": "app.utils.tendencia_util.x__detectar_variabilidade_extrema__mutmut_4",
+      "diff": "-    for inicio in range(0, len(pontos) - VARIABILIDADE_EXTREMA_JANELA + 1):\n+    for inicio in range(len(pontos) - VARIABILIDADE_EXTREMA_JANELA + 1):",
+      "justificativa": "range(x) e range(0, x) geram a mesma sequencia em Python; o mutante e sintaticamente diferente, mas semanticamente identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_mesmo_lado_media",
+      "id_original": "app.utils.tendencia_util.x__detectar_mesmo_lado_media__mutmut_2",
+      "diff": "-    inicio_run = 0\n+    inicio_run = None",
+      "justificativa": "No indice 0, lado_atual ainda e 0, entao a condicao 'lado != 0 and lado == lado_atual' e sempre falsa e adicionar_run_se_necessario(0) retorna pelo ramo 'lado_atual == 0' antes de usar inicio_run; em seguida inicio_run = indice (0) sobrescreve o valor inicial. O valor inicial nunca e lido.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_mesmo_lado_media",
+      "id_original": "app.utils.tendencia_util.x__detectar_mesmo_lado_media__mutmut_3",
+      "diff": "-    inicio_run = 0\n+    inicio_run = 1",
+      "justificativa": "Mesmo argumento do mutante 2: o valor inicial de inicio_run e sobrescrito no indice 0 (inicio_run = indice) antes de qualquer leitura, pois adicionar_run_se_necessario(0) retorna cedo com lado_atual == 0.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_mesmo_lado_media",
+      "id_original": "app.utils.tendencia_util.x__detectar_mesmo_lado_media__mutmut_4",
+      "diff": "-    lado_atual = 0\n+    lado_atual = None",
+      "justificativa": "No indice 0 'lado == None' e sempre falso (lado e int), entao segue-se para adicionar_run_se_necessario(0), que retorna por 0 - inicio_run (0) < 9 e depois lado_atual = lado. Estado resultante identico ao original.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_mesmo_lado_media",
+      "id_original": "app.utils.tendencia_util.x__detectar_mesmo_lado_media__mutmut_5",
+      "diff": "-    lado_atual = 0\n+    lado_atual = 1",
+      "justificativa": "No indice 0: se lado == 1, o continue preserva inicio_run = 0 e lado_atual = 1, exatamente o estado que o original atribuiria; caso contrario, adicionar_run_se_necessario(0) retorna (0 - 0 < 9) e o estado e reatribuido como no original.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_mesmo_lado_media",
+      "id_original": "app.utils.tendencia_util.x__detectar_mesmo_lado_media__mutmut_14",
+      "diff": "-    for indice in range(0, len(pontos) + 1):\n+    for indice in range(len(pontos) + 1):",
+      "justificativa": "range(x) e range(0, x) sao identicos em Python.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_mesmo_lado_media",
+      "id_original": "app.utils.tendencia_util.x__detectar_mesmo_lado_media__mutmut_18",
+      "diff": "-    for indice in range(0, len(pontos) + 1):\n+    for indice in range(0, len(pontos) + 2):",
+      "justificativa": "A iteracao extra (indice = len(pontos) + 1) ve ponto None e lado = 0. Como a iteracao anterior (indice = len(pontos)) ja deixou lado_atual = 0, adicionar_run_se_necessario retorna de imediato pelo ramo 'lado_atual == 0' e nada e acrescentado.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_ciclos",
+      "id_original": "app.utils.tendencia_util.x__detectar_ciclos__mutmut_3",
+      "diff": "-    inicio_run = 0\n+    inicio_run = 1",
+      "justificativa": "O valor inicial de inicio_run so e lido em adicionar_run_se_necessario antes de qualquer atribuicao quando indice = 1 com direcao 0 (fim_inclusivo = 0) ou com um unico ponto; em ambos os casos fim_inclusivo - inicio_run + 1 e 0 ou 1, sempre menor que 14, nos dois valores iniciais. Nos demais caminhos inicio_run e atribuido antes de ser lido.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_ciclos",
+      "id_original": "app.utils.tendencia_util.x__detectar_ciclos__mutmut_5",
+      "diff": "-    direcao_anterior = 0\n+    direcao_anterior = 1",
+      "justificativa": "Na primeira iteracao (indice 1, inicio_run = 0): direcao 0 reinicia tudo igual ao original; direcao -1 satisfaz 'direcao == -direcao_anterior' e atribui direcao_anterior = -1 mantendo inicio_run = 0 (= indice - 1, o que o original atribuiria); direcao 1 cai em adicionar_run_se_necessario(0), que retorna (1 < 14), e atribui inicio_run = 0 e direcao_anterior = 1, igual ao original.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "_detectar_ciclos",
+      "id_original": "app.utils.tendencia_util.x__detectar_ciclos__mutmut_35",
+      "diff": "-            direcao_anterior = 0\n+            direcao_anterior = 1",
+      "justificativa": "Apos um empate no indice k, inicio_run = k. Na iteracao seguinte com direcao d: o original faz inicio_run = k, direcao_anterior = d; o mutante, se d = -1, entra em 'direcao == -direcao_anterior' com direcao_anterior = d e inicio_run = k; se d = 1, chama adicionar_run_se_necessario(k) (run de 1 ponto, retorna) e atribui inicio_run = k, direcao_anterior = 1. Estados identicos nos dois casos; empate seguido de empate reinicia igual.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "analisar_tendencia_sem_val_ref",
+      "id_original": "app.utils.tendencia_util.x_analisar_tendencia_sem_val_ref__mutmut_61",
+      "diff": "-        motivo_indisponivel=None,",
+      "justificativa": "A remocao do argumento nomeado deixa o valor padrao do dataclass ResultadoTendencia (motivo_indisponivel: Optional[...] = None), que e exatamente None. Objeto resultante identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/tendencia_util.py",
+      "funcao": "analisar_tendencia_com_val_ref",
+      "id_original": "app.utils.tendencia_util.x_analisar_tendencia_com_val_ref__mutmut_66",
+      "diff": "-        motivo_indisponivel=None,",
+      "justificativa": "A remocao do argumento nomeado deixa o valor padrao do dataclass ResultadoTendencia (motivo_indisponivel = None). Objeto resultante identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/normalidade_util.py",
+      "funcao": "calcular_normalidade_shapiro_wilk",
+      "id_original": "app.utils.normalidade_util.x_calcular_normalidade_shapiro_wilk__mutmut_17",
+      "diff": "-            orientacao=\"\",\n-        )\n+            )",
+      "justificativa": "A remocao do argumento nomeado orientacao=\"\" deixa o valor padrao do dataclass ResultadoNormalidade (orientacao: str = \"\"), que e exatamente a string vazia. Objeto resultante identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/normalidade_util.py",
+      "funcao": "calcular_normalidade_shapiro_wilk",
+      "id_original": "app.utils.normalidade_util.x_calcular_normalidade_shapiro_wilk__mutmut_36",
+      "diff": "-            orientacao=\"\",\n-        )\n+            )",
+      "justificativa": "A remocao do argumento nomeado orientacao=\"\" deixa o valor padrao do dataclass ResultadoNormalidade (orientacao: str = \"\"), que e exatamente a string vazia. Objeto resultante identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/normalidade_util.py",
+      "funcao": "calcular_normalidade_shapiro_wilk",
+      "id_original": "app.utils.normalidade_util.x_calcular_normalidade_shapiro_wilk__mutmut_53",
+      "diff": "-            stats.probplot(valores_validos, dist=\"norm\", fit=True)\n+            stats.probplot(valores_validos, fit=True)",
+      "justificativa": "O valor padrao do parametro dist de scipy.stats.probplot e \"norm\"; omitir o argumento usa a mesma distribuicao. Resultado identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/normalidade_util.py",
+      "funcao": "calcular_normalidade_shapiro_wilk",
+      "id_original": "app.utils.normalidade_util.x_calcular_normalidade_shapiro_wilk__mutmut_54",
+      "diff": "-            stats.probplot(valores_validos, dist=\"norm\", fit=True)\n+            stats.probplot(valores_validos, dist=\"norm\", )",
+      "justificativa": "O valor padrao do parametro fit de scipy.stats.probplot e True; omitir o argumento ajusta a reta do mesmo modo. Resultado identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/normalidade_util.py",
+      "funcao": "calcular_normalidade_shapiro_wilk",
+      "id_original": "app.utils.normalidade_util.x_calcular_normalidade_shapiro_wilk__mutmut_75",
+      "diff": "-            orientacao=\"\",\n-        )\n+            )",
+      "justificativa": "A remocao do argumento nomeado orientacao=\"\" deixa o valor padrao do dataclass ResultadoNormalidade (orientacao: str = \"\"), que e exatamente a string vazia. Objeto resultante identico.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    },
+    {
+      "modulo": "app/utils/normalidade_util.py",
+      "funcao": "calcular_normalidade_shapiro_wilk",
+      "id_original": "app.utils.normalidade_util.x_calcular_normalidade_shapiro_wilk__mutmut_127",
+      "diff": "-        orientacao=orientacao,",
+      "justificativa": "Nos dois ramos (rejeitada ou nao) a variavel orientacao recebe \"\", entao passar orientacao=orientacao equivale ao valor padrao do dataclass (\"\"). Objeto resultante identico para qualquer entrada.",
+      "proposto_por": "test-writer",
+      "revisor": "Otávio"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "versao": 1,
+  "modulos": {
+    "app/utils/anova_util.py": {
+      "score": 1.0,
+      "atualizado_em": "2026-11-29",
+      "commit": "cc52d6a"
+    },
+    "app/utils/desvio_padrao_utils.py": {
+      "score": 1.0,
+      "atualizado_em": "2026-11-29",
+      "commit": "cc52d6a"
+    },
+    "app/utils/normalidade_util.py": {
+      "score": 1.0,
+      "atualizado_em": "2026-11-29",
+      "commit": "db4e692"
+    },
+    "app/utils/tendencia_util.py": {
+      "score": 1.0,
+      "atualizado_em": "2026-11-29",
+      "commit": "cc52d6a"
+    },
+    "app/utils/teste_t_util.py": {
+      "score": 1.0,
+      "atualizado_em": "2026-11-29",
+      "commit": "cc52d6a"
+    }
+  }
+}
