@@ -1,0 +1,75 @@
+name: Tests
+
+# Portão de qualidade da malha de mutação (INT-TEST-001).
+# O CI só mede e bloqueia; nunca gera testes.
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/tests.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Valores fictícios exigidos pelo Settings; não são segredos.
+  ENVIRONMENT: TEST
+  DATABASE_URL: postgresql+asyncpg://ci:ci@localhost:5432/ci
+  SECRET_KEY: ci-dummy-key
+  ALGORITHM: HS256
+  TOKEN_EXPIRE_MINUTES: "30"
+  ORIGINS: http://localhost
+  BASE_URL: http://localhost
+  CLIENTE_CNPJ: "00000000000000"
+  # Seed do startup, exigido por tests/unit/test_startup.py
+  CLIENTE_NOME: TESTE
+  CLIENTE_RAZAO_SOCIAL: TESTE
+  CLIENTE_TIPO_CLIENTE: juridico
+  CLIENTE_VALIDADE: "2999-01-01"
+  CLIENTE_QUANTIDADE_USUARIOS: "99"
+  HOLD_ADMIN_EMAIL: suporte@teste.local
+  HOLD_ADMIN_PASSWORD: senha-ci
+  CLIENTE_ADMIN_EMAIL: admin@teste.local
+  CLIENTE_ADMIN_PASSWORD: senha-ci
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  unit:
+    name: Testes unitários
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest tests/unit --cov=app --cov-branch --cov-report=term-missing
+
+  mutation:
+    name: Portão de mutação
+    runs-on: ubuntu-latest
+    needs: unit
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m scripts.mutation gate --base origin/${{ github.base_ref }}
